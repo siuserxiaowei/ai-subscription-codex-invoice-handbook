@@ -1,0 +1,94 @@
+# AI Subscription, Codex CLI 0.172 & Compliance Handbook (2026)
+
+> **2026 AI 订阅档位、Codex CLI 0.172 配置模板、国内 6% 专票「三流合一」报销与港澳台付款排障开源速查手册**  
+> Practical engineering & finance reference for ChatGPT Plus/Pro, Codex CLI 0.172, Gemini Pro/Ultra, Claude tiers, China B2B VAT invoicing, and HK/MO/TW payment troubleshooting.
+
+---
+
+## 目录 / Table of Contents
+
+| 模块 / Module | 文件路径 / File | 适用人群 / Audience |
+|---|---|---|
+| **1. 2026 主流 AI 订阅档位速查** | 本页 [Tier Matrix](#1-2026-主流-ai-订阅档位与配额速查--tier-matrix) | 个人开发者、团队负责人、采购 |
+| **2. Codex CLI 0.172.0 配置模板** | [`codex-cli-0.172/config.example.toml`](./codex-cli-0.172/config.example.toml) | 终端重度开发、MCP 多工具挂载、研发团队控权 |
+| **3. 国内企业/高校 6% 专票三流合一核对清单** | [`guides/china-b2b-vat-invoice-checklist.md`](./guides/china-b2b-vat-invoice-checklist.md) | 财务、行政采购、研发主管、高校课题组 |
+| **4. 港澳台信用卡拒付与替代路径排障表** | [`guides/hk-mo-tw-payment-troubleshooting.md`](./guides/hk-mo-tw-payment-troubleshooting.md) | 香港、澳门、台湾个人与跨境团队用户 |
+| **5. 免费在线自检与算账工具索引** | 本页 [Diagnostic Tools](#3-免费在线自检与算账工具--free-diagnostic-tools) | 排障、财务比价、环境检测 |
+
+---
+
+## 1. 2026 主流 AI 订阅档位与配额速查 / Tier Matrix
+
+> 以下按 2026 年 12 月各厂商公开档位与高频工程/办公场景整理；具体额度窗口与地区含税价请以官方结账页或最新公告为准。
+
+### 1.1 OpenAI (ChatGPT & Codex CLI)
+
+| 官方档位 | 官方标价 (USD) | 核心能力与 Codex 定位 | 典型适用场景 |
+|---|---:|---|---|
+| **ChatGPT Plus** | $20 / 月 | 日常多模态对话、主流推理模型、入门级 Codex CLI 共享订阅额度 | 个人轻中度日常辅助、每天 1–2 小时代码审查/脚本编写 |
+| **ChatGPT Pro 100** *(社区常称 5x / Pro 10x)* | $100 / 月 | 高频推理与显著放大的 Codex 连续任务额度，降低大仓库重构撞限频次 | 每天半天以上重度终端编码、多文件重构与自动化测试 |
+| **ChatGPT Pro 200** *(社区常称 20x)* | $200 / 月 | 面向全天候重度推理、多代理并行与高频 Codex CLI 会话 | 全职工程主力、团队研发核心席位、大仓持续迭代 |
+
+### 1.2 Google (Gemini & Antigravity)
+
+| 官方档位 | 官方标价 (USD) | 核心能力与边界 | 典型适用场景 |
+|---|---:|---|---|
+| **Gemini Pro (Google AI Pro)** | $19.99 / 月 | 长上下文代码/文档理解、Google 生态联动（Workspace/Drive）、2TB 存储 | 全仓库长上下文阅读、多模态文档分析、性价比主力；详见 [Gemini Pro 专题与原号/成品号边界参考](https://payforgpt.com/gemini-pro) |
+| **Google AI Ultra** | $249.99 / 月 *(官方常含首月/季度优惠)* | 最高优先级长上下文与重度代理/视频生成额度 | 重度多模态创作、超高吞吐实验与专业工作流 |
+
+### 1.3 Anthropic (Claude)
+
+| 官方档位 | 官方标价 (USD) | 核心能力与风控提醒 | 典型适用场景 |
+|---|---:|---|---|
+| **Claude Pro** | $20 / 月 | Claude Code / Web 日常编码与长文写作 | 个人开发者、日常重构与文档撰写 |
+| **Claude Max (5x / 20x)** | $100 / $200 / 月 | 5 倍与 20 倍高频会话窗口，适配连续 Claude Code 长任务 | 重度编码团队（注意保持登录节点与支付信息稳定，避免多地频繁跳 IP 触发风控） |
+
+---
+
+## 2. Codex CLI 0.172.0 核心工程变更摘要
+
+OpenAI 于 2026 年 11 月 24 日发布的 **Codex CLI 0.172.0** 聚焦终端启动速度、多 MCP 治理与团队权限细化：
+
+1. **stdio MCP 延迟启动（Lazy-start）**：已缓存工具清单的可选 stdio MCP 服务器默认延后至首次调用工具时再拉起，冷启动时间与闲置内存占用明显下降。
+2. **工具级审批审阅人（Tool-level Approval Reviewer）**：支持在 `config.toml` 中按单个 MCP 服务器或高危工具粒度配置审批策略与审阅规则，避免「全放行」或「每步都弹窗」两个极端。
+3. **斜杠命令 Tab 补全与线程链接（Thread Links）**：如输入 `/mcp lo` 按 `Tab` 自动补全为 `/mcp login`；Command Center 支持 `Shift+Up/Down` 快速切换任务组，并可直接从历史记录打开嵌套子代理会话。
+4. **`codex exec resume` 路径与沙箱保持修复**：修复了跨系统远程开发或断点续跑时丢失工作目录、可写路径与沙箱策略的问题。
+5. **流式限额报错直出与 GPT-6.2 文档迁移**：额度触顶时直接流式指出触发的 spend limit 类型；内置 `openai-docs` 技能同步适配 GPT-6.2（Astra / Sol），Code Mode 全面切至 gRPC（旧 `code_mode_host_grpc` 废弃项应清理）。
+
+直接可用的配置模板见：[`codex-cli-0.172/config.example.toml`](./codex-cli-0.172/config.example.toml)
+
+---
+
+## 3. 免费在线自检与算账工具 / Free Diagnostic Tools
+
+以下整理了开源社区与日常排障中高频使用的纯本地 / 免登录免费在线核验工具（引用自 [PayForGPT](https://payforgpt.com) 工具箱）：
+
+- **ChatGPT 降智 / PoW 难度检测**：[payforgpt.com/tools/jiangzhi-check](https://payforgpt.com/tools/jiangzhi-check)  
+  简/繁双语，纯本地运行零上传，用于判断当前节点是否触发高 PoW 难度导致模型隐性降智或长输出截断。
+- **Codex 海外手机接码自检与 giffgaff 保号日历**：[payforgpt.com/tools/codex-phone-check](https://payforgpt.com/tools/codex-phone-check)  
+  排查 VoIP 虚拟号段拒收、IP 与号段冲突，支持本地导出 `.ics` 180 天保号提醒日历。
+- **AI 访问与官网结账 6 维环境自检**：[payforgpt.com/tools/env-check](https://payforgpt.com/tools/env-check)  
+  在绑卡或发起支付前核查浏览器环境、代理出口、地区一致性与常见拦截因子。
+- **跨境直付 vs 国内合规开票税后净成本对比计算器**：[payforgpt.com/tools/cross-border-tax-compare](https://payforgpt.com/tools/cross-border-tax-compare)  
+  面向一般纳税人（6% 进项抵扣）、高新技术企业（100% 研发加计扣除）、小规模纳税人及高校课题组，自动对比海外美元扣款无国内发票 vs 国内 6% 专票/普票的实际税后净成本。
+
+---
+
+## 4. 延伸专题文档索引 / Reference Guides
+
+- **国内企业批量采购、对公转账与 6% 增值税专票规范**：  
+  - 本仓库检查清单：[`guides/china-b2b-vat-invoice-checklist.md`](./guides/china-b2b-vat-invoice-checklist.md)  
+  - 线上完整流程与合同模板说明：[payforgpt.com/qiye-caigou](https://payforgpt.com/qiye-caigou) · [payforgpt.com/invoices](https://payforgpt.com/invoices)
+- **香港 / 澳门 / 台湾订阅支付排障与跨区避坑**：  
+  - 本仓库排障表：[`guides/hk-mo-tw-payment-troubleshooting.md`](./guides/hk-mo-tw-payment-troubleshooting.md)  
+  - 香港地区 ChatGPT Plus 付款路径与实测参考（繁體中文）：[payforgpt.com/zh-hant/region/hong-kong-chatgpt-plus-payment](https://payforgpt.com/zh-hant/region/hong-kong-chatgpt-plus-payment)
+- **Gemini Pro / Ultra 选型与账号边界**：  
+  - [payforgpt.com/gemini-pro](https://payforgpt.com/gemini-pro)
+
+---
+
+## 5. 贡献与免责声明 / Contributing & Disclaimer
+
+- 欢迎通过 Issue / PR 补充最新的 CLI 配置字段变更、各地银行发卡行实测状态及财务入账实务经验。
+- 本仓库所有财税与报销说明均属于通用实务参考，具体会计科目、进项抵扣与研发加计扣除口径请以贵司主管税务机关及财务制度为准。
+- 采用 [MIT License](./LICENSE) 开源。

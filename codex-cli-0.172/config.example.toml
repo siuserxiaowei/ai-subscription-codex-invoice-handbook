@@ -1,0 +1,114 @@
+# =============================================================================
+# Codex CLI 0.172.0 Production-Ready config.toml Template
+# Target path: ~/.codex/config.toml (macOS / Linux) or %USERPROFILE%\.codex\config.toml
+#
+# Highlights for 0.172.0 (2026-11-24):
+#   1. Lazy-start for optional stdio MCP servers with cached tool lists
+#   2. Per-tool / per-connector approval reviewer rules
+#   3. Safe workspace-write sandbox defaults preserved across `codex exec resume`
+#   4. Clean removal of deprecated `code_mode_host_grpc` flag (now gRPC by default)
+#
+# Note: Always verify exact key names against `codex --help` / your installed
+# CLI version schema before rolling out to a team.
+# =============================================================================
+
+# --- Core Model & Reasoning ---------------------------------------------------
+model = "gpt-6.2-astra"
+model_reasoning_effort = "medium"       # low | medium | high
+
+# Approval & sandbox baseline:
+# - "on-request": ask before running privileged commands or writing outside workspace
+# - "workspace-write": allow edits inside the active repo, block host-wide writes
+approval_policy = "on-request"
+sandbox_mode = "workspace-write"
+
+[sandbox_workspace_write]
+# Restrict outbound network access during agent shell execution unless needed
+network_access = false
+# Extra writable roots if your monorepo or build cache lives outside cwd
+writable_roots = []
+
+# --- CLI UX & Session Persistence (0.172.0) -----------------------------------
+[tui]
+# Enable interactive slash-command Tab completion & thread link opening
+notifications = true
+
+[history]
+persistence = "save-all"                # save-all | none
+
+# --- Tool-Level Approval Reviewer (0.172.0) -----------------------------------
+# Assign a dedicated approval reviewer for sensitive tools instead of granting
+# blanket auto-approval across the entire session.
+[approvals]
+# Default reviewer mode: "user" (interactive terminal prompt) or "guardian"
+default_reviewer = "user"
+
+# Example: read-only docs lookup can auto-approve; production DB / deploy tools
+# explicitly require human ("user") sign-off even inside automated workflows.
+[approvals.tools."docs.search"]
+reviewer = "auto"
+
+[approvals.tools."postgres.execute_write"]
+reviewer = "user"
+reason = "Require explicit human review for any SQL mutation"
+
+[approvals.tools."github.create_pull_request"]
+reviewer = "user"
+reason = "Verify branch target and diff summary before opening PR"
+
+# --- MCP Servers with Lazy-Start (0.172.0) ------------------------------------
+# In 0.172.0, optional stdio MCP servers that already have a cached tool schema
+# defer process startup until the first actual tool invocation, keeping terminal
+# cold-start snappy even when 5+ MCP servers are registered.
+
+[mcp_servers.filesystem_readonly]
+command = "npx"
+args = ["-y", "@modelcontextprotocol/server-filesystem", "./docs"]
+# Optional server -> eligible for 0.172.0 lazy-start once tools are cached
+required = false
+startup_timeout_sec = 15
+tool_timeout_sec = 45
+
+[mcp_servers.postgres_readonly]
+command = "npx"
+args = ["-y", "@modelcontextprotocol/server-postgres"]
+required = false
+startup_timeout_sec = 20
+tool_timeout_sec = 60
+# Keep credentials out of git; inject via shell environment
+env_vars = ["DATABASE_READONLY_URL"]
+
+[mcp_servers.github]
+command = "npx"
+args = ["-y", "@modelcontextprotocol/server-github"]
+required = false
+startup_timeout_sec = 20
+tool_timeout_sec = 60
+env_vars = ["GITHUB_PERSONAL_ACCESS_TOKEN"]
+
+# Per-server tool-level approval overrides (example for write/destructive calls)
+[mcp_servers.github.tools.create_pull_request]
+approval_reviewer = "user"
+
+[mcp_servers.github.tools.merge_pull_request]
+approval_reviewer = "user"
+
+# --- Named Profiles for Fast Switching (`codex -p <profile>`) -----------------
+# Usage:
+#   codex -p review   -> read-only audit mode, high reasoning
+#   codex -p daily    -> balanced feature development
+[profiles.review]
+model = "gpt-6.2-astra"
+model_reasoning_effort = "high"
+sandbox_mode = "read-only"
+approval_policy = "on-request"
+
+[profiles.daily]
+model = "gpt-6.2-sol"
+model_reasoning_effort = "medium"
+sandbox_mode = "workspace-write"
+approval_policy = "on-request"
+
+# --- Deprecated Flags Check (DO NOT ENABLE IN 0.172.0+) -----------------------
+# [features]
+# code_mode_host_grpc = true   # <-- REMOVED in 0.172.0 (Code Mode uses gRPC by default)
