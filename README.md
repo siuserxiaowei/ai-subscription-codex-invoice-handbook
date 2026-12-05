@@ -71,14 +71,41 @@ OpenAI 于 2026 年 11 月 24 日发布的 **Codex CLI 0.172.0** 聚焦终端启
   在绑卡或发起支付前核查浏览器环境、代理出口、地区一致性与常见拦截因子。
 - **跨境直付 vs 国内合规开票税后净成本对比计算器**：[payforgpt.com/tools/cross-border-tax-compare](https://payforgpt.com/tools/cross-border-tax-compare)  
   面向一般纳税人（6% 进项抵扣）、高新技术企业（100% 研发加计扣除）、小规模纳税人及高校课题组，自动对比海外美元扣款无国内发票 vs 国内 6% 专票/普票的实际税后净成本。
+- **Codex / Antigravity / Claude 额度重置倒计时与 PST 时区换算**：[payforgpt.com/tools/quota-reset-tracker](https://payforgpt.com/tools/quota-reset-tracker)  
+  实时查看 Codex、Antigravity 与 Claude 订阅的滚动/周度额度重置倒计时与北京时间换算。
+- **Codex 与双模型订阅 ROI 计算器**：[payforgpt.com/tools/codex-pro-roi-calculator](https://payforgpt.com/tools/codex-pro-roi-calculator)  
+  结合日常代码任务频次与团队席位数，测算 Plus / Pro 5x / Pro 20x 与双模型混用的投入产出比。
+- **AI 订阅 KYC 与封号风险自查**：[payforgpt.com/tools/kyc-ban-risk-check](https://payforgpt.com/tools/kyc-ban-risk-check)  
+  排查 Claude、ChatGPT、Gemini 的地区政策、支付卡片与网络环境风控因子。
+- **境外 AI 订阅付款失败排查与多币种预算**：[payforgpt.com/tools/payment-decline-check](https://payforgpt.com/tools/payment-decline-check)  
+  定位港/澳/台及跨境卡拒付原因，同步换算多币种实际扣款成本。
+- **ChatGPT Session JSON 本机安全检查**：[payforgpt.com/tools/session-inspector](https://payforgpt.com/tools/session-inspector)  
+  纯浏览器本地解析检查临时 Session 字段与过期时间，零上传不留存。
 
 ---
 
 ## 4. 延伸专题文档索引 / Reference Guides
 
+### 4.1 2026-12 最新实测指南与模型对比（2026-12-05 新增）
+
+- **2026-12 旗舰 CLI / 平台更新与风控实测**：
+  - [Codex CLI 0.174 升级了什么？终端直连 Cloud、/status 查额度与双栏工作台指南](https://payforgpt.com/blog/codex-cli-0-174-cloud-chat-status-quota-guide-2026)
+  - [12 月 11 日 Custom GPTs 与旧版语音下线怎么办？迁 Plugins 避坑与 GPT-Live 指南](https://payforgpt.com/blog/chatgpt-december-11-custom-gpts-voice-retirement-migration-2026)
+  - [Antigravity 违规会封 Gmail 主号吗？12 月风控新规、Argon 下架与低额度预警指南](https://payforgpt.com/blog/antigravity-december-2026-terms-argon-removed-quota-guide)
+  - [Claude Code 12 月新功能怎么用？Web MCP、Git 插件直装与 Pro/Max 额度对比](https://payforgpt.com/blog/ai-coding-cli-mcp-web-git-plugins-max-quota-guide-2026)
+  - [海外 AI 封号潮与 Persona KYC 怎么应对？虚拟卡/土区风控与订阅迁移对比指南](https://payforgpt.com/blog/ai-kyc-ban-virtual-card-migration-2026)
+- **2026-12 旗舰模型横向对比与选型**：
+  - [GPT-6.2 Astra/Sol 与 Claude Fable 5.2/Opus 5.5 怎么选？写代码与防封对比](https://payforgpt.com/blog/gpt-6-2-astra-sol-vs-claude-fable-5-2-opus-5-5-guide-2026)
+  - [GPT-6.2 Astra/Sol 与 Gemini 4 Neon/Carbon 怎么选？榜单实测与订阅决策指南](https://payforgpt.com/blog/gpt-6-2-astra-sol-vs-gemini-4-neon-carbon-guide-2026)
+  - [GPT-6.2 Astra 与 DeepSeek V4.1 Flash 怎么选？免费版够用吗与高频工作对比](https://payforgpt.com/blog/gpt-6-2-astra-vs-deepseek-v4-1-flash-free-enough-2026)
+  - [ChatGPT Plus vs Pro 档位对比](https://payforgpt.com/compare/chatgpt-plus-vs-pro-tiers) · [Codex vs Cursor 工程对比](https://payforgpt.com/compare/codex-vs-cursor) · [ChatGPT Plus vs Claude Pro 对比](https://payforgpt.com/compare/chatgpt-plus-vs-claude-pro)
+
+### 4.2 企业开票、港澳台与多品类专题
+
 - **国内企业批量采购、对公转账与 6% 增值税专票规范**：  
   - 本仓库检查清单：[`guides/china-b2b-vat-invoice-checklist.md`](./guides/china-b2b-vat-invoice-checklist.md)  
-  - 线上完整流程与合同模板说明：[payforgpt.com/qiye-caigou](https://payforgpt.com/qiye-caigou) · [payforgpt.com/invoices](https://payforgpt.com/invoices)
+  - 线上完整流程与合同模板说明：[payforgpt.com/qiye-caigou](https://payforgpt.com/qiye-caigou) · [payforgpt.com/invoices](https://payforgpt.com/invoices) · [payforgpt.com/chatgpt-invoice-reimbursement](https://payforgpt.com/chatgpt-invoice-reimbursement)
+  - 12 月新上线实务：[个人垫付不能补开单位票合规指南](https://payforgpt.com/ai-subscriptions/chatgpt-personal-advance-reissue-domestic-vat-invoice-guide) · [2027 Q1 企业 AI 年度预算立项模板](https://payforgpt.com/ai-subscriptions/2027-q1-enterprise-ai-budget-proposal-template-guide)
 - **香港 / 澳门 / 台湾订阅支付排障与跨区避坑**：  
   - 本仓库排障表：[`guides/hk-mo-tw-payment-troubleshooting.md`](./guides/hk-mo-tw-payment-troubleshooting.md)  
   - 香港地区 ChatGPT Plus 付款路径与实测参考（繁體中文）：[payforgpt.com/zh-hant/region/hong-kong-chatgpt-plus-payment](https://payforgpt.com/zh-hant/region/hong-kong-chatgpt-plus-payment)
