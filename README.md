@@ -104,7 +104,7 @@ OpenAI 于 2026 年 11 月 24 日发布的 **Codex CLI 0.172.0** 聚焦终端启
 
 - **国内企业批量采购、对公转账与 6% 增值税专票规范**：  
   - 本仓库检查清单：[`guides/china-b2b-vat-invoice-checklist.md`](./guides/china-b2b-vat-invoice-checklist.md)  
-  - 线上完整流程与合同模板说明：[payforgpt.com/qiye-caigou](https://payforgpt.com/qiye-caigou) · [payforgpt.com/invoices](https://payforgpt.com/invoices) · [payforgpt.com/chatgpt-invoice-reimbursement](https://payforgpt.com/chatgpt-invoice-reimbursement)
+  - 线上完整流程与合同模板说明：[ChatGPT 充值与 Codex 充值实时入口](https://payforgpt.com/) · [ChatGPT 国内开票（数电普票 / 6% 专票）](https://payforgpt.com/invoices) · [企业对公采购专区](https://payforgpt.com/qiye-caigou) · [关于 PayForGPT](https://payforgpt.com/about)
   - 12 月新上线实务：[个人垫付不能补开单位票合规指南](https://payforgpt.com/ai-subscriptions/chatgpt-personal-advance-reissue-domestic-vat-invoice-guide) · [2027 Q1 企业 AI 年度预算立项模板](https://payforgpt.com/ai-subscriptions/2027-q1-enterprise-ai-budget-proposal-template-guide)
 - **香港 / 澳门 / 台湾订阅支付排障与跨区避坑**：  
   - 本仓库排障表：[`guides/hk-mo-tw-payment-troubleshooting.md`](./guides/hk-mo-tw-payment-troubleshooting.md)  
