@@ -1,7 +1,13 @@
 # AI Subscription, Codex CLI 0.172 & Compliance Handbook (2026)
 
-> **2026 AI 订阅档位、Codex CLI 0.172 配置模板、国内 6% 专票「三流合一」报销与港澳台付款排障开源速查手册**  
-> Practical engineering & finance reference for ChatGPT Plus/Pro, Codex CLI 0.172, Gemini Pro/Ultra, Claude tiers, China B2B VAT invoicing, and HK/MO/TW payment troubleshooting.
+[![Last Verified](https://img.shields.io/badge/Last%20Verified-2026--12--07-0f766e?style=flat-square)](#)
+[![Sister Repo](https://img.shields.io/badge/Safety%20Checklist-chatgpt--daichong--safety--checklist-1d4ed8?style=flat-square)](https://github.com/siuserxiaowei/chatgpt-daichong-safety-checklist)
+[![License: MIT](https://img.shields.io/badge/License-MIT-475569?style=flat-square)](./LICENSE)
+
+> **2026 AI 订阅档位、Codex CLI 0.172 配置模板、国内 6% 专票「三流合一」报销与港澳台付款排障图文开源速查手册**  
+> Practical engineering & finance reference for ChatGPT Plus/Pro (100/200/500), Codex CLI 0.172, Gemini Pro/Ultra, Claude tiers, China B2B VAT invoicing, and HK/MO/TW payment troubleshooting.
+>
+> 🔗 **安全核验姊妹仓库**：如需买前渠道红黑榜、临时 Session JSON 离线自检脚本（零联网 Python）、30 秒到账验收与退款边界模板，请移步 **[`siuserxiaowei/chatgpt-daichong-safety-checklist`](https://github.com/siuserxiaowei/chatgpt-daichong-safety-checklist)**。
 
 ---
 
@@ -27,7 +33,12 @@
 |---|---:|---|---|
 | **ChatGPT Plus** | $20 / 月 | 日常多模态对话、主流推理模型、入门级 Codex CLI 共享订阅额度 | 个人轻中度日常辅助、每天 1–2 小时代码审查/脚本编写 |
 | **ChatGPT Pro 100** *(社区常称 5x / Pro 10x)* | $100 / 月 | 高频推理与显著放大的 Codex 连续任务额度，降低大仓库重构撞限频次 | 每天半天以上重度终端编码、多文件重构与自动化测试 |
-| **ChatGPT Pro 200** *(社区常称 20x)* | $200 / 月 | 面向全天候重度推理、多代理并行与高频 Codex CLI 会话 | 全职工程主力、团队研发核心席位、大仓持续迭代 |
+| **ChatGPT Pro 200** *(社区常称 20x)* | $200 / 月 | 面向全天候重度推理、多代理并行与高频 Codex CLI 会话（含每期 $200 API Credits） | 全职工程主力、团队研发核心席位、大仓持续迭代 |
+| **ChatGPT Pro 500** *(官方顶配旗舰)* | $500 / 月 | 最高包含用量与完整 Ultrafast 极速模式（含每期 $500 API Credits） | 极重度多任务代理并行、科研/工程高吞吐工作流 |
+
+![Plus / Pro 10x (Pro 100) / Pro 200 / Pro 500 四档权益与价差阶梯](./assets/01-pro-10x-200-500-ladder.png)
+
+![不花冤枉钱：5 道自测题精准锁定 Plus / Pro 100 / 200 / 500](./assets/02-pro-5question-decision-tree.png)
 
 ### 1.2 Google (Gemini & Antigravity)
 
@@ -60,6 +71,10 @@ OpenAI 于 2026 年 11 月 24 日发布的 **Codex CLI 0.172.0** 聚焦终端启
 ---
 
 ## 3. 免费在线自检与算账工具 / Free Diagnostic Tools
+
+![遇到 ChatGPT 降智 / 验证循环？30 秒免费自检 + 5 步恢复路线图](./assets/06-ip-check-5step-recovery.png)
+
+![为什么「标价低但无票」反而更贵？可报销用户净成本对比图](./assets/03-plus-invoice-net-cost.png)
 
 以下整理了开源社区与日常排障中高频使用的纯本地 / 免登录免费在线核验工具（引用自 [PayForGPT](https://payforgpt.com) 工具箱）：
 
@@ -100,7 +115,20 @@ OpenAI 于 2026 年 11 月 24 日发布的 **Codex CLI 0.172.0** 聚焦终端启
   - [GPT-6.2 Astra 与 DeepSeek V4.1 Flash 怎么选？免费版够用吗与高频工作对比](https://payforgpt.com/blog/gpt-6-2-astra-vs-deepseek-v4-1-flash-free-enough-2026)
   - [ChatGPT Plus vs Pro 档位对比](https://payforgpt.com/compare/chatgpt-plus-vs-pro-tiers) · [Codex vs Cursor 工程对比](https://payforgpt.com/compare/codex-vs-cursor) · [ChatGPT Plus vs Claude Pro 对比](https://payforgpt.com/compare/chatgpt-plus-vs-claude-pro)
 
-### 4.2 企业开票、港澳台与多品类专题
+### 4.2 企业开票、安全核验与港澳台专题
+
+```mermaid
+flowchart LR
+    A["明确采购主体与席位数"] --> B{"1–4 席个人/高校 vs ≥5 席企业？"}
+    B -- "1–4 席个人/高校" --> C["先核通道（公务卡/个人）→ 付款 → 数电普票 0 加点"]
+    B -- "≥5 席企业/实验室" --> D["签盖章合同 → 对公转账（三流合一）→ 6% 增值税专票"]
+    C --> E["30 秒官方到账核验 + 退出所有设备"]
+    D --> E
+```
+
+- **买前安全核验、Session 离线自检脚本与可下载验收单模板（姊妹仓）**：
+  - GitHub 旗舰手册：[siuserxiaowei/chatgpt-daichong-safety-checklist](https://github.com/siuserxiaowei/chatgpt-daichong-safety-checklist)
+  - 信任与售后中心：[payforgpt.com/trust/safe](https://payforgpt.com/trust/safe) · [payforgpt.com/trust/session](https://payforgpt.com/trust/session) · [payforgpt.com/trust/verify](https://payforgpt.com/trust/verify)
 
 - **国内企业批量采购、对公转账与 6% 增值税专票规范**：  
   - 本仓库检查清单：[`guides/china-b2b-vat-invoice-checklist.md`](./guides/china-b2b-vat-invoice-checklist.md)  

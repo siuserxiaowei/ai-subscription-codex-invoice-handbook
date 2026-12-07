@@ -6,6 +6,10 @@
 
 ## 一、为什么海外直刷经常在财务环节卡壳？
 
+![为什么「标价低但无票」反而更贵？可报销用户净成本对比图](../assets/03-plus-invoice-net-cost.png)
+
+![高校科研经费报销：3 条合规路径 vs 2 个退单红线](../assets/04-academic-reimbursement-paths.png)
+
 企业在直接用法人/员工个人双币信用卡向 OpenAI / Google / Anthropic 付款时，通常会遇到四个合规断点：
 
 1. **凭证性质不符**：海外平台出具的是英文 `Receipt` 或海外 `Invoice`，不含中国税务机关监制的 18 位纳税人识别号与数电发票二维码，无法录入国内增值税抵扣勾选平台。
@@ -59,3 +63,4 @@
 - 企业对公采购、5 席起 6% 专票及合同规范参考：[payforgpt.com/qiye-caigou](https://payforgpt.com/qiye-caigou)
 - 个人/团队/高校数电发票查验、抬头重开与红冲说明：[payforgpt.com/invoices](https://payforgpt.com/invoices)
 - 税后净成本实时对比工具：[payforgpt.com/tools/cross-border-tax-compare](https://payforgpt.com/tools/cross-border-tax-compare)
+- 可直接下载套用的企业/高校采购验收单模板与安全核验手册：[siuserxiaowei/chatgpt-daichong-safety-checklist](https://github.com/siuserxiaowei/chatgpt-daichong-safety-checklist)

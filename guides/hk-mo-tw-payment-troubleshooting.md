@@ -23,6 +23,8 @@
 
 ### 1. 香港（Hong Kong）
 
+![香港开通 Google AI Pro 四条路径对比 + 跨境国内开票闭环](../assets/05-hk-gemini-4-paths-invoice.png)
+
 > 详细香港实测对比与最新通道状态可参考繁体专题：[payforgpt.com/zh-hant/region/hong-kong-chatgpt-plus-payment](https://payforgpt.com/zh-hant/region/hong-kong-chatgpt-plus-payment)
 
 | 路径 | 成功率 | 核心优缺点 | 注意事项 |
@@ -52,8 +54,11 @@
 
 ## 三、排查顺序（5 分钟止损清单）
 
+![遇到 ChatGPT 降智 / 验证循环？30 秒免费自检 + 5 步恢复路线图](../assets/06-ip-check-5step-recovery.png)
+
 1. **停手**：单张卡连续被拒 2 次以上立刻停止，不要换 5 张卡轮番轰炸同一账号。
 2. **测环境**：先用 [payforgpt.com/tools/env-check](https://payforgpt.com/tools/env-check) 检查当前出口 IP 风险与浏览器指纹；若已订阅但感觉回复变笨/截断，用 [payforgpt.com/tools/jiangzhi-check](https://payforgpt.com/tools/jiangzhi-check) 检测是否触发高 PoW 降智。
 3. **查银行**：确认卡片已开启「海外/网上交易」、余额大于 `订阅价 × 1.1`（覆盖预授权与税费波动）。
 4. **切通道**：网页端 Stripe 死活不过时，个人 Plus 优先切 **App Store / Google Play 内购**；需要高阶 Pro / Codex / 团队报销时再评估海外实卡或免密正规开通通道。
 5. **防续费断档**：跨区订阅在换卡或换区前，先在原渠道取消自动续费，避免到期扣款失败后反复重试触发风控降级。
+6. **若走独立第三方原号开通**：请配合使用姊妹仓库的纯离线脚本校验临时 Session，并在确认到账后 30 秒内执行「退出所有设备」，详见 [`siuserxiaowei/chatgpt-daichong-safety-checklist`](https://github.com/siuserxiaowei/chatgpt-daichong-safety-checklist)。
