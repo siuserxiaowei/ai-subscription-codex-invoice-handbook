@@ -137,6 +137,8 @@ flowchart LR
 - **香港 / 澳门 / 台湾订阅支付排障与跨区避坑**：  
   - 本仓库排障表：[`guides/hk-mo-tw-payment-troubleshooting.md`](./guides/hk-mo-tw-payment-troubleshooting.md)  
   - 香港地区 ChatGPT Plus 付款路径与实测参考（繁體中文）：[payforgpt.com/zh-hant/region/hong-kong-chatgpt-plus-payment](https://payforgpt.com/zh-hant/region/hong-kong-chatgpt-plus-payment)
+- **Codex / OpenAI / Claude 海外实体手机号验证与长期保号工具（独立第三方参考）**：  
+  - [Codex 手机短信验证排查指南](https://getgiffgaff.com/guides/codex-phone-verification/) · [G2 已开通含余额英国实体卡](https://getgiffgaff.com/shop/giffgaff-g2/) · [无外币卡 G0 白卡 + £10 充值券套装](https://getgiffgaff.com/shop/giffgaff-g0-voucher-combo/) · [11 款免登录保号日历与 APN 浏览器工具](https://getgiffgaff.com/tools/)
 - **Gemini Pro / Ultra 选型与账号边界**：  
   - [payforgpt.com/gemini-pro](https://payforgpt.com/gemini-pro)
 
