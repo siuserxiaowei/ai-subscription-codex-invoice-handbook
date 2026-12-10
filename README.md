@@ -4,7 +4,7 @@
 [![Sister Repo](https://img.shields.io/badge/Safety%20Checklist-chatgpt--daichong--safety--checklist-1d4ed8?style=flat-square)](https://github.com/siuserxiaowei/chatgpt-daichong-safety-checklist)
 [![License: MIT](https://img.shields.io/badge/License-MIT-475569?style=flat-square)](./LICENSE)
 
-> **2026 AI 订阅档位、Codex CLI 0.172 配置模板、国内 6% 专票「三流合一」报销与港澳台付款排障图文开源速查手册**  
+> **2026 AI 订阅档位、Codex CLI 0.172 配置模板、国内 3% 专票「三流合一」报销与港澳台付款排障图文开源速查手册**  
 > Practical engineering & finance reference for ChatGPT Plus/Pro (100/200/500), Codex CLI 0.172, Gemini Pro/Ultra, Claude tiers, China B2B VAT invoicing, and HK/MO/TW payment troubleshooting.
 >
 > 🔗 **安全核验姊妹仓库**：如需买前渠道红黑榜、临时 Session JSON 离线自检脚本（零联网 Python）、30 秒到账验收与退款边界模板，请移步 **[`siuserxiaowei/chatgpt-daichong-safety-checklist`](https://github.com/siuserxiaowei/chatgpt-daichong-safety-checklist)**。
@@ -17,7 +17,7 @@
 |---|---|---|
 | **1. 2026 主流 AI 订阅档位速查** | 本页 [Tier Matrix](#1-2026-主流-ai-订阅档位与配额速查--tier-matrix) | 个人开发者、团队负责人、采购 |
 | **2. Codex CLI 0.172.0 配置模板** | [`codex-cli-0.172/config.example.toml`](./codex-cli-0.172/config.example.toml) | 终端重度开发、MCP 多工具挂载、研发团队控权 |
-| **3. 国内企业/高校 6% 专票三流合一核对清单** | [`guides/china-b2b-vat-invoice-checklist.md`](./guides/china-b2b-vat-invoice-checklist.md) | 财务、行政采购、研发主管、高校课题组 |
+| **3. 国内企业/高校 3% 专票三流合一核对清单** | [`guides/china-b2b-vat-invoice-checklist.md`](./guides/china-b2b-vat-invoice-checklist.md) | 财务、行政采购、研发主管、高校课题组 |
 | **4. 港澳台信用卡拒付与替代路径排障表** | [`guides/hk-mo-tw-payment-troubleshooting.md`](./guides/hk-mo-tw-payment-troubleshooting.md) | 香港、澳门、台湾个人与跨境团队用户 |
 | **5. 免费在线自检与算账工具索引** | 本页 [Diagnostic Tools](#3-免费在线自检与算账工具--free-diagnostic-tools) | 排障、财务比价、环境检测 |
 
@@ -85,7 +85,7 @@ OpenAI 于 2026 年 11 月 24 日发布的 **Codex CLI 0.172.0** 聚焦终端启
 - **AI 访问与官网结账 6 维环境自检**：[payforgpt.com/tools/env-check](https://payforgpt.com/tools/env-check)  
   在绑卡或发起支付前核查浏览器环境、代理出口、地区一致性与常见拦截因子。
 - **跨境直付 vs 国内合规开票税后净成本对比计算器**：[payforgpt.com/tools/cross-border-tax-compare](https://payforgpt.com/tools/cross-border-tax-compare)  
-  面向一般纳税人（6% 进项抵扣）、高新技术企业（100% 研发加计扣除）、小规模纳税人及高校课题组，自动对比海外美元扣款无国内发票 vs 国内 6% 专票/普票的实际税后净成本。
+  面向一般纳税人（3% 进项抵扣）、高新技术企业（100% 研发加计扣除）、小规模纳税人及高校课题组，自动对比海外美元扣款无国内发票 vs 国内 3% 专票/普票的实际税后净成本。
 - **Codex / Antigravity / Claude 额度重置倒计时与 PST 时区换算**：[payforgpt.com/tools/quota-reset-tracker](https://payforgpt.com/tools/quota-reset-tracker)  
   实时查看 Codex、Antigravity 与 Claude 订阅的滚动/周度额度重置倒计时与北京时间换算。
 - **Codex 与双模型订阅 ROI 计算器**：[payforgpt.com/tools/codex-pro-roi-calculator](https://payforgpt.com/tools/codex-pro-roi-calculator)  
@@ -121,7 +121,7 @@ OpenAI 于 2026 年 11 月 24 日发布的 **Codex CLI 0.172.0** 聚焦终端启
 flowchart LR
     A["明确采购主体与席位数"] --> B{"1–4 席个人/高校 vs ≥5 席企业？"}
     B -- "1–4 席个人/高校" --> C["先核通道（公务卡/个人）→ 付款 → 数电普票 0 加点"]
-    B -- "≥5 席企业/实验室" --> D["签盖章合同 → 对公转账（三流合一）→ 6% 增值税专票"]
+    B -- "≥5 席企业/实验室" --> D["签盖章合同 → 对公转账（三流合一）→ 3% 增值税专票"]
     C --> E["30 秒官方到账核验 + 退出所有设备"]
     D --> E
 ```
@@ -130,9 +130,9 @@ flowchart LR
   - GitHub 旗舰手册：[siuserxiaowei/chatgpt-daichong-safety-checklist](https://github.com/siuserxiaowei/chatgpt-daichong-safety-checklist)
   - 信任与售后中心：[payforgpt.com/trust/safe](https://payforgpt.com/trust/safe) · [payforgpt.com/trust/session](https://payforgpt.com/trust/session) · [payforgpt.com/trust/verify](https://payforgpt.com/trust/verify)
 
-- **国内企业批量采购、对公转账与 6% 增值税专票规范**：  
+- **国内企业批量采购、对公转账与 3% 增值税专票规范**：  
   - 本仓库检查清单：[`guides/china-b2b-vat-invoice-checklist.md`](./guides/china-b2b-vat-invoice-checklist.md)  
-  - 线上完整流程与合同模板说明：[ChatGPT 充值与 Codex 充值实时入口](https://payforgpt.com/) · [ChatGPT 国内开票（数电普票 / 6% 专票）](https://payforgpt.com/invoices) · [企业对公采购专区](https://payforgpt.com/qiye-caigou) · [关于 PayForGPT](https://payforgpt.com/about)
+  - 线上完整流程与合同模板说明：[ChatGPT 充值与 Codex 充值实时入口](https://payforgpt.com/) · [ChatGPT 国内开票（数电普票 / 3% 专票）](https://payforgpt.com/invoices) · [企业对公采购专区](https://payforgpt.com/qiye-caigou) · [关于 PayForGPT](https://payforgpt.com/about)
   - 12 月新上线实务：[个人垫付不能补开单位票合规指南](https://payforgpt.com/ai-subscriptions/chatgpt-personal-advance-reissue-domestic-vat-invoice-guide) · [2027 Q1 企业 AI 年度预算立项模板](https://payforgpt.com/ai-subscriptions/2027-q1-enterprise-ai-budget-proposal-template-guide)
 - **香港 / 澳门 / 台湾订阅支付排障与跨区避坑**：  
   - 本仓库排障表：[`guides/hk-mo-tw-payment-troubleshooting.md`](./guides/hk-mo-tw-payment-troubleshooting.md)  
@@ -143,6 +143,13 @@ flowchart LR
   - [payforgpt.com/gemini-pro](https://payforgpt.com/gemini-pro)
 
 ---
+
+### 2026-12 口径更新与延伸入口
+
+> **2026-12 开票口径更新**：国内合规企业主体开具的增值税专用发票已统一为 **3% 小规模/小微企业增值税专用发票**（1–4 席数电普票 0 加点当天开；5 席起或企业/高校对公支持 3% 专票、对公转账与盖章合同），旧版“6% 专票”表述已停用。开票与企业采购请加专线微信 `TokenBuddy` 核对抬头与付款方式。
+
+- 开通前核对服务边界、临时 Session 处理方式与售后规则：[PayForGPT 信任与安全说明](https://payforgpt.com/trust)
+- Codex 额度、Plus / Pro 5x / Pro 20x 档位怎么选：[Codex 充值与档位说明](https://payforgpt.com/codex)
 
 ## 5. 贡献与免责声明 / Contributing & Disclaimer
 
