@@ -1,6 +1,6 @@
 # AI Subscription, Codex CLI 0.172 & Compliance Handbook (2026)
 
-[![Last Verified](https://img.shields.io/badge/Last%20Verified-2026--12--07-0f766e?style=flat-square)](#)
+[![Last Verified](https://img.shields.io/badge/Last%20Verified-2026--12--10-0f766e?style=flat-square)](#)
 [![Sister Repo](https://img.shields.io/badge/Safety%20Checklist-chatgpt--daichong--safety--checklist-1d4ed8?style=flat-square)](https://github.com/siuserxiaowei/chatgpt-daichong-safety-checklist)
 [![License: MIT](https://img.shields.io/badge/License-MIT-475569?style=flat-square)](./LICENSE)
 
@@ -17,9 +17,10 @@
 |---|---|---|
 | **1. 2026 主流 AI 订阅档位速查** | 本页 [Tier Matrix](#1-2026-主流-ai-订阅档位与配额速查--tier-matrix) | 个人开发者、团队负责人、采购 |
 | **2. Codex CLI 0.172.0 配置模板** | [`codex-cli-0.172/config.example.toml`](./codex-cli-0.172/config.example.toml) | 终端重度开发、MCP 多工具挂载、研发团队控权 |
-| **3. 国内企业/高校 6% 专票三流合一核对清单** | [`guides/china-b2b-vat-invoice-checklist.md`](./guides/china-b2b-vat-invoice-checklist.md) | 财务、行政采购、研发主管、高校课题组 |
-| **4. 港澳台信用卡拒付与替代路径排障表** | [`guides/hk-mo-tw-payment-troubleshooting.md`](./guides/hk-mo-tw-payment-troubleshooting.md) | 香港、澳门、台湾个人与跨境团队用户 |
-| **5. 免费在线自检与算账工具索引** | 本页 [Diagnostic Tools](#3-免费在线自检与算账工具--free-diagnostic-tools) | 排障、财务比价、环境检测 |
+| **3. 高校课题组、实验室算力/Token 与年底经费报销专题（2026-12）** | [`Token 报销三步法`](./guides/university-llm-token-api-reimbursement-2026.md) · [`Cursor/Claude Code 报销`](./guides/cursor-claude-code-lab-invoice-2026.md) · [`年底经费与 764 号文`](./guides/year-end-research-grant-nsfc-764-compliance-2026.md) · [`实验室席位 vs API 选型`](./guides/university-lab-gpt-gemini-claude-procurement-matrix-2026.md) | 高校 PI、实验室主任、科研秘书、硕博研究生 |
+| **4. 国内企业/高校专票三流合一核对清单** | [`guides/china-b2b-vat-invoice-checklist.md`](./guides/china-b2b-vat-invoice-checklist.md) | 财务、行政采购、研发主管、高校课题组 |
+| **5. 港澳台信用卡拒付与替代路径排障表** | [`guides/hk-mo-tw-payment-troubleshooting.md`](./guides/hk-mo-tw-payment-troubleshooting.md) | 香港、澳门、台湾个人与跨境团队用户 |
+| **6. 免费在线自检与算账工具索引** | 本页 [Diagnostic Tools](#3-免费在线自检与算账工具--free-diagnostic-tools) | 排障、财务比价、环境检测 |
 
 ---
 
@@ -96,12 +97,36 @@ OpenAI 于 2026 年 11 月 24 日发布的 **Codex CLI 0.172.0** 聚焦终端启
   定位港/澳/台及跨境卡拒付原因，同步换算多币种实际扣款成本。
 - **ChatGPT Session JSON 本机安全检查**：[payforgpt.com/tools/session-inspector](https://payforgpt.com/tools/session-inspector)  
   纯浏览器本地解析检查临时 Session 字段与过期时间，零上传不留存。
+- **高校与企业分散采购三方比价单 / 履约验收单生成器**：[payforgpt.com/tools/procurement-bid-acceptance-generator](https://payforgpt.com/tools/procurement-bid-acceptance-generator)  
+  免登录按高校计财处与科研采购内控规范，一键生成三方比价记录与技术服务履约验收单 PDF。
+- **AI 发票与科研经费报销合规自检器**：[payforgpt.com/tools/invoice-reimbursement-check](https://payforgpt.com/tools/invoice-reimbursement-check)  
+  付款前快速核验高校公务卡、对公转账、备注栏课题号、税收分类编码及退单红线。
 
 ---
 
 ## 4. 延伸专题文档索引 / Reference Guides
 
-### 4.1 2026-12 最新实测指南与模型对比（2026-12-05 新增）
+### 4.1 高校课题组、实验室算力/Token 与年底经费报销专题（2026-12）
+
+![高校科研经费买 Token / AI 订阅：双线分流与四流合一审计闭环](./assets/07-uni-token-reimbursement-flow.png)
+
+面向高校课题组（计算机 / 生信 / 材料 AI4S / 医学 / 经管社科）采购 GPT、Gemini、Claude 独立交互席位与实验批处理 API 算力池，以及 12 月计财处年终封账与国自然 764 号文合规审计的 4 篇深度图文速查手册：
+
+1. **[买大模型 Token 可以报销吗？2026 高校科研经费 Token 报销三步法、增值税科目与消耗明细审计指南](./guides/university-llm-token-api-reimbursement-2026.md)**  
+   详解金税四期 `*信息技术服务*算力服务 / 技术服务费` 税收编码与高校业务费入账科目映射、审计级 `Token消耗明细` CSV 字段规范，附可直接复制的《采购必要性说明》与《履约验收单》模板。
+2. **[Cursor 与 Claude Code 怎么开发票报销？2026 高校课题组 AI 编程订阅 vs API 接入 3 种方案对比](./guides/cursor-claude-code-lab-invoice-2026.md)**  
+   横评海外外币卡 Stripe 英文账单、独立订阅席位与科研 API 网关三种路径的高校计财处过审率，提供 Claude Code / Codex CLI 接入 [TokenSell](https://tokensell.store) 的最小配置与多学生限额子 Key 防跑飞规范。
+3. **[2026 年底科研经费花不完会被收回吗？国自然 764 号文红线、经费清零边界与 AI 合规预存指南](./guides/year-end-research-grant-nsfc-764-compliance-2026.md)**  
+   拆解高校 6 类经费年底清零 vs 跨年滚存边界、国家自然科学基金委《项目资金违规行为清单》（国科金发诚〔2026〕764 号）3 条高压红线及 12 月封账 72 小时冲刺排期表。
+4. **[高校实验室采购 GPT、Gemini 与 Claude 选订阅席位还是 API？2026 课题组选型总表与对公流程](./guides/university-lab-gpt-gemini-claude-procurement-matrix-2026.md)**  
+   提供 5 大跨学科课题组「核心独立交互席位 + 公共限额 API 池」预算配比矩阵、高校分散采购三方比价材料清单与立项说明模板。
+
+- **高校双线合规通道速查**：
+  - **1–4 席个人/硕博/导师订阅**：走 [PayForGPT 合规开票通道](https://payforgpt.com/invoices)（支持高校公务卡 0 加点开具学校抬头国内数电普通发票；**付款前务必先联系开票专员微信 `TokenBuddy` 核对通道**，站内个人私账直付无法事后补开单位/学校票）。
+  - **≥5 席课题组批量订阅 / 实验室统筹采购**：走 [PayForGPT 企业与高校对公专区](https://payforgpt.com/qiye-caigou) 及 [高校实验室专页](https://payforgpt.com/lab)（电子技术服务合同 + 学校对公转账三流合一，支持开具 **3% 增值税专用发票** 或数电普票 + 席位验收清单）。
+  - **代码跑实验 / 多模型评测 / CLI 按量调用**：走 [TokenSell 科研与企业 API 网关](https://tokensell.store)（技术文档：[docs.tokensell.store](https://docs.tokensell.store)，OpenAI 兼容接口统一接入 GPT / Claude / Gemini，支持学生独立限额子 Key、导出审计级 Token 消耗 CSV，对公支持国内数电普票或 **3% 增值税专用发票**）。
+
+### 4.2 2026-12 最新实测指南与模型对比（2026-12-05 新增）
 
 - **2026-12 旗舰 CLI / 平台更新与风控实测**：
   - [Codex CLI 0.174 升级了什么？终端直连 Cloud、/status 查额度与双栏工作台指南](https://payforgpt.com/blog/codex-cli-0-174-cloud-chat-status-quota-guide-2026)
@@ -115,7 +140,7 @@ OpenAI 于 2026 年 11 月 24 日发布的 **Codex CLI 0.172.0** 聚焦终端启
   - [GPT-6.2 Astra 与 DeepSeek V4.1 Flash 怎么选？免费版够用吗与高频工作对比](https://payforgpt.com/blog/gpt-6-2-astra-vs-deepseek-v4-1-flash-free-enough-2026)
   - [ChatGPT Plus vs Pro 档位对比](https://payforgpt.com/compare/chatgpt-plus-vs-pro-tiers) · [Codex vs Cursor 工程对比](https://payforgpt.com/compare/codex-vs-cursor) · [ChatGPT Plus vs Claude Pro 对比](https://payforgpt.com/compare/chatgpt-plus-vs-claude-pro)
 
-### 4.2 企业开票、安全核验与港澳台专题
+### 4.3 企业开票、安全核验与港澳台专题
 
 ```mermaid
 flowchart LR
