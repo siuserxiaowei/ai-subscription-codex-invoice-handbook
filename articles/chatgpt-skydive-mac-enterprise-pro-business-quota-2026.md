@@ -79,29 +79,31 @@ OpenAI 于 2026 年 12 月 14 日面向 macOS 26 桌面客户端推出的实时�
 | **典型席位配比法** | 80% 常规办公岗位配 Standard + 20% 跨系统对账/运营骨干配 **Business Premium（$100–$125/月）** | 按重度岗位精准采购 **Pro 100（5h/周）**、**Pro 200（10h/周）** 或 **Pro 500（25h/周）** |
 | **单席 Skydive 上限** | Business Premium 固定约 **5 小时/周（Default）** | 最高可扩展至 **10–25 小时/周（Default）**，同时拥有更高 Codex 持续编码额度 |
 | **管理后台与数据默认策略** | 统一组织工作区管理、成员离职一键回收席位、工作区数据默认不用于训练 | 独立账号交付（一对一企业邮箱归属），需由企业 IT 督导关闭个人训练开关 |
-| **跨区可用性** | **全球可用**（含欧洲经济区、英国、瑞士驻外分支团队） | 欧/英/瑞节点受限于个人版区域策略，适合亚太/北美标准网络环境 |
+| **跨区可用性** | 限 ChatGPT 支持的地区，包括欧洲经济区、英国、瑞士 | 受使用地限制，欧洲经济区、英国、瑞士暂不适用 |
 | **最佳适用团队** | 财务、采购、运营、跨境外贸及有统一后台合规审计要求的中大型企业 | 研发与数据工程核心骨干、每日需超 1 小时桌面联调 + 重度 Codex CLI 的技术小组 |
 
 > 两种架构的盈亏平衡点与混配算账详见：[买 ChatGPT Business 为什么没有 Skydive？Standard 与 Premium（$125）席位混配、对比个人 Pro 及国内企业开票指南](https://payforgpt.com/blog/chatgpt-business-premium-vs-pro-skydive-seat-mixing-china-invoice-2026)。
 
 ### 4.1 国内企业对公转账、数电普票与增值税专票合规指引
 
-无论选择「Business 混配」还是「个人 Pro 分级集采」，通过国内正规技术服务通道采购均可实现**国内合同 + 对公转账 + 20 位数电发票「三流合一」**。办理前须严格核对以下财务红线：
+企业无论采购 Business 还是个人 Pro，都应在付款前确认合同签约方、收款方和开票方是否一致，并把席位类型、数量与服务周期写入验收清单。
 
-1. **商品目录价不含开票费用**：公开商品目录价均不含税票成本，开具**数电普通发票**和**增值税专用发票**均需额外开票费用。
-2. **付款前必联开票专线确认含票总价**：需企业、科研机构或高校抬头发票，**须在付款前联系开票专线胡古月（微信号：`TokenBuddy`）**，确认票种、18 位税号、开票类目、对公或公务卡付款账户及最终含票总价；样票与规则见 [国内开票中心（payforgpt.com/invoices）](https://payforgpt.com/invoices) 与 [企业对公采购专区（payforgpt.com/qiye-caigou）](https://payforgpt.com/qiye-caigou)。
-3. **个人私账付款无法事后补开单位抬头**：员工用个人私账直接付款无法事后补开单位或学校抬头发票。
+**PayForGPT 开票说明（2026-12-17）**
+
+国内数电普通发票支持 0 加点、当天开出（按官网现价开票，不额外加收开票费用）。3% 小微企业增值税专用发票需额外开票费用/税点。无论开具普票或专票，均须在付款前联系开票专线确认抬头、类目、合规付款账户（对公转账或高校公务卡）与最终含票总价，站内个人私账付款无法补开单位抬头。
+
+开票专线微信 `TokenBuddy`（胡古月） · [国内开票中心](https://payforgpt.com/invoices) · [企业对公采购专区](https://payforgpt.com/qiye-caigou)
 
 ---
 
 ## 五、macOS 26 底层 TCC 授权、国内 Mac TUN 分流与国产 ERP 画圈内控补充清单
 
-企业在批量部署 Mac 席位时，若遇到「已勾选 ChatGPT.app 但仍提示未获屏幕录制权限」「按 `Control + Space` 输入法被劫持」「普通文本正常但 Skydive 实时流频繁断连」或「财务担心 AI 误点金蝶/用友审核过账」，请按以下 4 项工程规范逐一核查：
+企业在批量部署 Mac 席位时，若遇到「已勾选 ChatGPT.app 但仍提示未获屏幕录制权限」「按 `Control + Space` 输入法被劫持」「普通文本正常但 Skydive 实时流频繁断连」或「财务担心 AI 误点金蝶/用友审核过账」，可用 [IT 排障工单和试点验收清单](./chatgpt-skydive-mac-tcc-tun-it-checklist-2026.md) 记录以下四项结果。
 
-1. **嵌套子应用包 `com.openai.sky.dive` 独立 TCC 授权**：Skydive 实际由 `/Applications/ChatGPT.app/Contents/Resources/Skydive.app` 采集屏幕与控制指针（同时需排查是否误装不含该组件的旧分支 `ChatGPT Classic`）；若拖拽失效，需在隐私设置点 `+` 后按 `Cmd + Shift + G` 选中该嵌套 `Skydive.app`，快捷键冲突域位于 `~/Library/Preferences/com.openai.Tinysky.plist`。详见：[Skydive 屏幕录制权限死循环与输入法快捷键冲突底层修复指南](https://payforgpt.com/blog/chatgpt-skydive-mac-tcc-permissions-skydive-app-tinysky-hotkey-conflict-fix-2026)。
-2. **子进程实时音视频流 TUN 接管与双屏主显示器校准**：将 `Skydive` 与 `ChatGPT` 进程通过虚拟网卡 TUN 模式固定至非 EEA/英国/瑞士低抖动合规节点，在 AdGuard 等工具中排除 OpenAI 域名的 HTTPS MITM 流解密，并将操作窗口拖回主显示器（Primary Display）消除跨屏 HiDPI 坐标偏移。详见：[国内 Mac 用 Skydive 频繁断连与双屏点偏 TUN 排障指南](https://payforgpt.com/blog/china-mac-chatgpt-skydive-proxy-tun-disconnect-multi-monitor-lag-fix-2026)。
-3. **飞书、WPS、金蝶/用友「红区只画圈指路、零代点」内控 SOP**：在 ERP、网银、电子税务局与跨境卖家后台强制锁定纯视觉画框指引模式，仅在脱敏本地副本表格允许辅助核账。详见：[企业怎么用 Skydive 操作飞书、WPS 与金蝶用友？画圈内控与专票采购指南](https://payforgpt.com/blog/chatgpt-skydive-feishu-wps-kingdee-erp-draw-guide-china-enterprise-sop-2026)。
-4. **Mac + Windows 混合团队按硬件与岗位分层配席位**：Mac 创意主创（Premiere / Illustrator / 快捷指令）配 Pro / Business Premium，Windows 研发岗配 Codex Persistent（GPT-6.3 Astra），Windows 运营岗配 Plus，合并单份国内合同开具数电普票或增值税专票。详见：[Skydive 剪辑设计实测 vs Windows 替代方案及混合团队采购指南](https://payforgpt.com/blog/chatgpt-skydive-premiere-illustrator-shortcuts-vs-deepseek-windows-agent-2026)。
+1. **查看 Skydive 自身的权限**。先按向导将 Skydive 图标拖入系统设置。ChatGPT 26.1212.41730 的安装包中可核对 `Contents/Resources/Skydive.app` 和 `com.openai.sky.dive`。快捷键冲突时先在应用设置中更换组合。参阅[Skydive 屏幕录制权限死循环与输入法快捷键冲突底层修复指南](https://payforgpt.com/blog/chatgpt-skydive-mac-tcc-permissions-skydive-app-tinysky-hotkey-conflict-fix-2026)。
+2. **检查网络与显示器**。在符合使用条件且已部署 TUN 的环境中，请管理员核对两个进程的分流记录及网关报错。双屏点偏可将同一窗口移回主屏复测。参阅[国内 Mac 用 Skydive 频繁断连与双屏点偏 TUN 排障指南](https://payforgpt.com/blog/china-mac-chatgpt-skydive-proxy-tun-disconnect-multi-monitor-lag-fix-2026)。
+3. **飞书、WPS、金蝶/用友只画圈指路，不代点**。使用只读的脱敏副本或演示账套，正式审批、付款、过账前退出 Skydive，由授权人员操作。参阅[企业怎么用 Skydive 操作飞书、WPS 与金蝶用友？画圈内控与专票采购指南](https://payforgpt.com/blog/chatgpt-skydive-feishu-wps-kingdee-erp-draw-guide-china-enterprise-sop-2026)。
+4. **Mac 与 Windows 分开验收**。Mac 岗先核对系统与席位资格。Windows 岗按开发、写作等实际任务采购，勿将 Mac 专属功能计入 Windows 验收条件。参阅[Skydive 剪辑设计实测 vs Windows 替代方案及混合团队采购指南](https://payforgpt.com/blog/chatgpt-skydive-premiere-illustrator-shortcuts-vs-deepseek-windows-agent-2026)。
 
 ---
 
