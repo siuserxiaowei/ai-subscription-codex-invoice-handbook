@@ -11,14 +11,32 @@
 
 ---
 
+## 📂 2026-12 研发团队企采与专票独立专篇（articles/）
+
+面向国内软件研发团队、企业 IT 采购与财务合规负责人，新增 2 篇深度技术配额精算与增值税专票集采专篇（含配置核查清单与席位配比表）：
+
+1. **[Cursor / Claude Code 无国内发票怎么办？2026 研发团队 Codex Persistent 持续模式配额与国内增值税专票集中采购方案](./articles/cursor-claude-code-codex-persistent-enterprise-fapiao-2026.md)**  
+   拆解 GPT-6.3 Astra + Codex Persistent 持续模式（桌面端 `∞` 开关与 CLI）在 12-14 Chat/Work 合并后的共享周配额扣减机制、无人值守仓库 `config.toml` 安全护栏、研发岗位分级配席位（Plus / 5x 对齐 Pro 100 / 20x 对齐 Pro 200）及国内企业对公转账与增值税专票三流合一方案。
+2. **[ChatGPT Skydive 与 dot 邮箱企业合规采购指南：Fastest 9.26倍算力折算、GPT-6.1 Terra 防注入、邮件 CC 防泄密与国内开票](./articles/chatgpt-skydive-mac-enterprise-pro-business-quota-2026.md)**  
+   实测 macOS 26 版 Skydive 周配额与 `Fastest` 9.26 倍算力折算、GPT-6.1 Terra 防提示词注入基线、ChatGPT 专属邮箱（dot）转发供应商报价单时的 `CC` 抄送泄密防范（企业邮件 DLP 6 项核查清单），以及 Business 席位混配对比个人 Pro 的国内企业开票采购核算。
+
+- **最新配套线上深度文与财务核验入口**：
+  - [Codex Persistent 持续模式（GPT-6.3 Astra）配额消耗与企业 Pro 集采指南](https://payforgpt.com/blog/codex-persistent-mode-gpt-6-3-astra-quota-drain-enterprise-pro-procurement-2026) · [Cursor / Claude Code 无国内发票转企业集中采购方案](https://payforgpt.com/blog/cursor-claude-code-no-china-fapiao-enterprise-codex-claude-max-procurement-2026)
+  - [ChatGPT dot 专属邮箱转发邮件与 CC 抄送泄密风险：企业 DLP 合规指南](https://payforgpt.com/blog/chatgpt-dot-email-forwarding-cc-leak-risk-enterprise-dlp-compliance-2026) · [国内企业采购 ChatGPT 数电发票 vs 英文 Receipt 三流合一审计核验](https://payforgpt.com/blog/china-chatgpt-daichong-vat-invoice-vs-english-receipt-three-flow-audit-2026)
+  - [企业对公采购专区（payforgpt.com/qiye-caigou）](https://payforgpt.com/qiye-caigou) · [国内数电样票与开票规则（payforgpt.com/invoices）](https://payforgpt.com/invoices) · [Codex 研发档位说明（payforgpt.com/codex）](https://payforgpt.com/codex) · [Codex ROI 计算器](https://payforgpt.com/tools/codex-pro-roi-calculator)
+  - [静态核验专题页：2026 国内企业采购 ChatGPT / Codex / Gemini 对公转账、数电普票与增值税专票三流合一核验指南](https://siuserxiaowei.github.io/china-enterprise-chatgpt-vat-invoice-procurement-2026/)
+
+---
+
 ## 目录 / Table of Contents
 
 | 模块 / Module | 文件路径 / File | 适用人群 / Audience |
 |---|---|---|
+| **0. 2026-12 研发团队企采与专票独立专篇** | [`Codex Persistent 企采方案`](./articles/cursor-claude-code-codex-persistent-enterprise-fapiao-2026.md) · [`Skydive & dot 邮箱合规采购`](./articles/chatgpt-skydive-mac-enterprise-pro-business-quota-2026.md) | CTO、研发总监、IT 采购、CISO、财务负责人 |
 | **1. 2026 主流 AI 订阅档位速查** | 本页 [Tier Matrix](#1-2026-主流-ai-订阅档位与配额速查--tier-matrix) | 个人开发者、团队负责人、采购 |
 | **2. Codex CLI 0.172.0 配置模板** | [`codex-cli-0.172/config.example.toml`](./codex-cli-0.172/config.example.toml) | 终端重度开发、MCP 多工具挂载、研发团队控权 |
 | **3. 高校课题组、实验室算力/Token 与年底经费报销专题（2026-12）** | [`Token 报销三步法`](./guides/university-llm-token-api-reimbursement-2026.md) · [`Cursor/Claude Code 报销`](./guides/cursor-claude-code-lab-invoice-2026.md) · [`年底经费与 764 号文`](./guides/year-end-research-grant-nsfc-764-compliance-2026.md) · [`实验室席位 vs API 选型`](./guides/university-lab-gpt-gemini-claude-procurement-matrix-2026.md) | 高校 PI、实验室主任、科研秘书、硕博研究生 |
-| **4. 国内企业/高校 3% 专票三流合一核对清单** | [`guides/china-b2b-vat-invoice-checklist.md`](./guides/china-b2b-vat-invoice-checklist.md) | 财务、行政采购、研发主管、高校课题组 |
+| **4. 国内企业/高校增值税专票三流合一核对清单** | [`guides/china-b2b-vat-invoice-checklist.md`](./guides/china-b2b-vat-invoice-checklist.md) | 财务、行政采购、研发主管、高校课题组 |
 | **5. 港澳台信用卡拒付与替代路径排障表** | [`guides/hk-mo-tw-payment-troubleshooting.md`](./guides/hk-mo-tw-payment-troubleshooting.md) | 香港、澳门、台湾个人与跨境团队用户 |
 | **6. 免费在线自检与算账工具索引** | 本页 [Diagnostic Tools](#3-免费在线自检与算账工具--free-diagnostic-tools) | 排障、财务比价、环境检测 |
 
@@ -86,7 +104,7 @@ OpenAI 于 2026 年 11 月 24 日发布的 **Codex CLI 0.172.0** 聚焦终端启
 - **AI 访问与官网结账 6 维环境自检**：[payforgpt.com/tools/env-check](https://payforgpt.com/tools/env-check)  
   在绑卡或发起支付前核查浏览器环境、代理出口、地区一致性与常见拦截因子。
 - **跨境直付 vs 国内合规开票税后净成本对比计算器**：[payforgpt.com/tools/cross-border-tax-compare](https://payforgpt.com/tools/cross-border-tax-compare)  
-  面向一般纳税人（3% 进项抵扣）、高新技术企业（100% 研发加计扣除）、小规模纳税人及高校课题组，自动对比海外美元扣款无国内发票 vs 国内 3% 专票/普票的实际税后净成本。
+  面向一般纳税人（进项抵扣）、高新技术企业（100% 研发加计扣除）、小规模纳税人及高校课题组，自动对比海外美元扣款无国内发票 vs 国内增值税专票/数电普票的实际税后净成本。
 - **Codex / Antigravity / Claude 额度重置倒计时与 PST 时区换算**：[payforgpt.com/tools/quota-reset-tracker](https://payforgpt.com/tools/quota-reset-tracker)  
   实时查看 Codex、Antigravity 与 Claude 订阅的滚动/周度额度重置倒计时与北京时间换算。
 - **Codex 与双模型订阅 ROI 计算器**：[payforgpt.com/tools/codex-pro-roi-calculator](https://payforgpt.com/tools/codex-pro-roi-calculator)  
@@ -122,9 +140,9 @@ OpenAI 于 2026 年 11 月 24 日发布的 **Codex CLI 0.172.0** 聚焦终端启
    提供 5 大跨学科课题组「核心独立交互席位 + 公共限额 API 池」预算配比矩阵、高校分散采购三方比价材料清单与立项说明模板。
 
 - **高校双线合规通道速查**：
-  - **1–4 席个人/硕博/导师订阅**：走 [PayForGPT 合规开票通道](https://payforgpt.com/invoices)（支持高校公务卡 0 加点开具学校抬头国内数电普通发票；**付款前务必先联系开票专员微信 `TokenBuddy` 核对通道**，站内个人私账直付无法事后补开单位/学校票）。
-  - **≥5 席课题组批量订阅 / 实验室统筹采购**：走 [PayForGPT 企业与高校对公专区](https://payforgpt.com/qiye-caigou) 及 [高校实验室专页](https://payforgpt.com/lab)（电子技术服务合同 + 学校对公转账三流合一，支持开具 **3% 增值税专用发票** 或数电普票 + 席位验收清单）。
-  - **代码跑实验 / 多模型评测 / CLI 按量调用**：走 [TokenSell 科研与企业 API 网关](https://tokensell.store)（技术文档：[docs.tokensell.store](https://docs.tokensell.store)，OpenAI 兼容接口统一接入 GPT / Claude / Gemini，支持学生独立限额子 Key、导出审计级 Token 消耗 CSV，对公支持国内数电普票或 **3% 增值税专用发票**）。
+  - **1–4 席个人/硕博/导师订阅**：走 [PayForGPT 合规开票通道](https://payforgpt.com/invoices)（支持高校公务卡开具学校抬头国内数电普通发票，商品目录价不含开票费用，普票与专票均需额外开票费用；**付款前务必先联系开票专线胡古月微信 `TokenBuddy` 确认含票总价**，个人私账直付无法事后补开单位/学校抬头）。
+  - **≥5 席课题组批量订阅 / 实验室统筹采购**：走 [PayForGPT 企业与高校对公专区](https://payforgpt.com/qiye-caigou) 及 [高校实验室专页](https://payforgpt.com/lab)（电子技术服务合同 + 学校对公转账三流合一，支持开具 **增值税专用发票** 或数电普票 + 席位验收清单，付款前请联系微信 `TokenBuddy` 核对含票总价）。
+  - **代码跑实验 / 多模型评测 / CLI 按量调用**：走 [TokenSell 科研与企业 API 网关](https://tokensell.store)（技术文档：[docs.tokensell.store](https://docs.tokensell.store)，OpenAI 兼容接口统一接入 GPT / Claude / Gemini，支持学生独立限额子 Key、导出审计级 Token 消耗 CSV，对公支持国内数电普票或 **增值税专用发票**）。
 
 ### 4.2 2026-12-16 新增：OpenAI ChatGPT Skydive（GPT-6.1 Terra）8 篇全景实战与年底财务封账 8 篇企采矩阵
 
@@ -165,9 +183,9 @@ OpenAI 于 2026 年 11 月 24 日发布的 **Codex CLI 0.172.0** 聚焦终端启
 
 ```mermaid
 flowchart LR
-    A["明确采购主体与席位数"] --> B{"1–4 席个人/高校 vs ≥5 席企业？"}
-    B -- "1–4 席个人/高校" --> C["先核通道（公务卡/个人）→ 付款 → 数电普票 0 加点"]
-    B -- "≥5 席企业/实验室" --> D["签盖章合同 → 对公转账（三流合一）→ 3% 增值税专票"]
+    A["明确采购主体与席位数"] --> B{"1–4 席公务卡/零星 vs ≥5 席企业/实验室？"}
+    B -- "1–4 席公务卡/单位报销" --> C["付款前联 TokenBuddy 核含票总价 → 付款 → 数电普票"]
+    B -- "≥5 席企业/实验室" --> D["联 TokenBuddy 核含票总价 → 签合同对公转账 → 增值税专票/普票"]
     C --> E["30 秒官方到账核验 + 退出所有设备"]
     D --> E
 ```
@@ -176,9 +194,9 @@ flowchart LR
   - GitHub 旗舰手册：[siuserxiaowei/chatgpt-daichong-safety-checklist](https://github.com/siuserxiaowei/chatgpt-daichong-safety-checklist)
   - 信任与售后中心：[payforgpt.com/trust/safe](https://payforgpt.com/trust/safe) · [payforgpt.com/trust/session](https://payforgpt.com/trust/session) · [payforgpt.com/trust/verify](https://payforgpt.com/trust/verify)
 
-- **国内企业批量采购、对公转账与 3% 增值税专票规范**：  
+- **国内企业批量采购、对公转账与增值税专票规范**：  
   - 本仓库检查清单：[`guides/china-b2b-vat-invoice-checklist.md`](./guides/china-b2b-vat-invoice-checklist.md)  
-  - 线上完整流程与合同模板说明：[ChatGPT 充值与 Codex 充值实时入口](https://payforgpt.com/) · [ChatGPT 国内开票（数电普票 / 3% 专票）](https://payforgpt.com/invoices) · [企业对公采购专区](https://payforgpt.com/qiye-caigou) · [关于 PayForGPT](https://payforgpt.com/about)
+  - 线上完整流程与合同模板说明：[ChatGPT 充值与 Codex 充值实时入口](https://payforgpt.com/) · [ChatGPT 国内开票（数电普票 / 增值税专票）](https://payforgpt.com/invoices) · [企业对公采购专区](https://payforgpt.com/qiye-caigou) · [关于 PayForGPT](https://payforgpt.com/about)
   - 12 月新上线实务：[个人垫付不能补开单位票合规指南](https://payforgpt.com/ai-subscriptions/chatgpt-personal-advance-reissue-domestic-vat-invoice-guide) · [2027 Q1 企业 AI 年度预算立项模板](https://payforgpt.com/ai-subscriptions/2027-q1-enterprise-ai-budget-proposal-template-guide)
 - **香港 / 澳门 / 台湾订阅支付排障与跨区避坑**：  
   - 本仓库排障表：[`guides/hk-mo-tw-payment-troubleshooting.md`](./guides/hk-mo-tw-payment-troubleshooting.md)  
@@ -192,7 +210,7 @@ flowchart LR
 
 ### 2026-12 口径更新与延伸入口
 
-> **2026-12-16 开票口径更新**：商品目录价不含开票费用，数电普票和增值税专票均需额外开票费用。需要单位、企业或高校抬头发票，请务必在付款前通过 [开票与报销说明](https://payforgpt.com/invoices)、[企业采购专页](https://payforgpt.com/qiye-caigou) 或 [高校科研报销中心](https://payforgpt.com/lab) 联系开票专线微信 `TokenBuddy`（胡古月），确认票种、抬头、对公或公务卡付款账户、开票费用、票面税率、开票时间与最终含票总价；站内个人直接付款不支持事后补开单位或学校抬头发票。
+> **2026-12-16 开票口径更新**：商品目录价不含开票费用，数电普票和增值税专票均需额外开票费用。需要单位、企业或高校抬头发票，请务必在付款前通过 [开票与报销说明](https://payforgpt.com/invoices)、[企业采购专页](https://payforgpt.com/qiye-caigou) 或 [高校科研报销中心](https://payforgpt.com/lab) 联系开票专线微信 `TokenBuddy`（胡古月），确认票种、抬头、对公或公务卡付款账户、开票费用、票面税率、开票时间与最终含票总价；站内个人直接付款无法事后补开单位或学校抬头发票。
 
 - 开通前核对服务边界、临时 Session 处理方式与售后规则：[PayForGPT 信任与安全说明](https://payforgpt.com/trust)
 - Codex 额度、Plus / Pro 5x / Pro 20x 档位怎么选：[Codex 充值与档位说明](https://payforgpt.com/codex)
