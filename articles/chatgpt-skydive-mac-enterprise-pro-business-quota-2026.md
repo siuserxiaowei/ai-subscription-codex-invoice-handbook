@@ -94,7 +94,18 @@ OpenAI 于 2026 年 12 月 14 日面向 macOS 26 桌面客户端推出的实时�
 
 ---
 
-## 五、相关专题与财务核验入口
+## 五、macOS 26 底层 TCC 授权、国内 Mac TUN 分流与国产 ERP 画圈内控补充清单
+
+企业在批量部署 Mac 席位时，若遇到「已勾选 ChatGPT.app 但仍提示未获屏幕录制权限」「按 `Control + Space` 输入法被劫持」「普通文本正常但 Skydive 实时流频繁断连」或「财务担心 AI 误点金蝶/用友审核过账」，请按以下 4 项工程规范逐一核查：
+
+1. **嵌套子应用包 `com.openai.sky.dive` 独立 TCC 授权**：Skydive 实际由 `/Applications/ChatGPT.app/Contents/Resources/Skydive.app` 采集屏幕与控制指针（同时需排查是否误装不含该组件的旧分支 `ChatGPT Classic`）；若拖拽失效，需在隐私设置点 `+` 后按 `Cmd + Shift + G` 选中该嵌套 `Skydive.app`，快捷键冲突域位于 `~/Library/Preferences/com.openai.Tinysky.plist`。详见：[Skydive 屏幕录制权限死循环与输入法快捷键冲突底层修复指南](https://payforgpt.com/blog/chatgpt-skydive-mac-tcc-permissions-skydive-app-tinysky-hotkey-conflict-fix-2026)。
+2. **子进程实时音视频流 TUN 接管与双屏主显示器校准**：将 `Skydive` 与 `ChatGPT` 进程通过虚拟网卡 TUN 模式固定至非 EEA/英国/瑞士低抖动合规节点，在 AdGuard 等工具中排除 OpenAI 域名的 HTTPS MITM 流解密，并将操作窗口拖回主显示器（Primary Display）消除跨屏 HiDPI 坐标偏移。详见：[国内 Mac 用 Skydive 频繁断连与双屏点偏 TUN 排障指南](https://payforgpt.com/blog/china-mac-chatgpt-skydive-proxy-tun-disconnect-multi-monitor-lag-fix-2026)。
+3. **飞书、WPS、金蝶/用友「红区只画圈指路、零代点」内控 SOP**：在 ERP、网银、电子税务局与跨境卖家后台强制锁定纯视觉画框指引模式，仅在脱敏本地副本表格允许辅助核账。详见：[企业怎么用 Skydive 操作飞书、WPS 与金蝶用友？画圈内控与专票采购指南](https://payforgpt.com/blog/chatgpt-skydive-feishu-wps-kingdee-erp-draw-guide-china-enterprise-sop-2026)。
+4. **Mac + Windows 混合团队按硬件与岗位分层配席位**：Mac 创意主创（Premiere / Illustrator / 快捷指令）配 Pro / Business Premium，Windows 研发岗配 Codex Persistent（GPT-6.3 Astra），Windows 运营岗配 Plus，合并单份国内合同开具数电普票或增值税专票。详见：[Skydive 剪辑设计实测 vs Windows 替代方案及混合团队采购指南](https://payforgpt.com/blog/chatgpt-skydive-premiere-illustrator-shortcuts-vs-deepseek-windows-agent-2026)。
+
+---
+
+## 六、相关专题与财务核验入口
 
 - **Skydive 算力消耗实测**：[ChatGPT Skydive Pro 100/200/500 周时长与 Fastest 9.26 倍折算指南](https://payforgpt.com/blog/chatgpt-skydive-quota-drain-pro-100-200-500-fastest-credits-guide-2026)
 - **Business 混配 vs 个人 Pro 核算**：[ChatGPT Business Standard/Premium 席位混配对比个人 Pro 及企业开票指南](https://payforgpt.com/blog/chatgpt-business-premium-vs-pro-skydive-seat-mixing-china-invoice-2026)
