@@ -13,20 +13,22 @@
 1. **财务退单坑（票据与公务卡双重不兼容）**：Cursor（Anysphere）、Anthropic 与 OpenAI 官网结账仅支持境外 Visa / Mastercard 等外币渠道，国内高校标配的**银联单标公务卡普遍拒付**；官网后台下载的 Stripe 英文 `Invoice / Receipt` 没有中国税务机关监制的 18 位纳税人识别号与数电发票查验二维码，年底网报系统审核时极易被直接退单。
 2. **共享封号坑（多人共用单号跨节点连坐清零）**：不少实验室为了省钱，买 1 个 `$100` / `$200` 的 Claude Max 或 ChatGPT Pro 账号让五六名硕博生轮流登录。一旦跨校园网、宿舍宽带与不同代理节点并发调用，极易触发 Anthropic / OpenAI 的异常设备风控或 Persona KYC 二次核验，导致**账号封禁且已付余额不退**。
 
-![Cursor / Claude Code / Codex 科研报销：3 种路径过审率与风控横评](../assets/08-cursor-claude-code-3ways.png)
+> **PayForGPT 开票说明（2026-12-19）**
+>
+> 国内数电普票票面税率 1%，专票票面税率 3%，含票实付金额另行报价（付款前书面确认抬头、类目与开票时间）。开票微信 siuserxiaowei（小伟）。
 
 ---
 
-## 一、高校课题组 AI 编程报销：3 种路径过审率与风控横评表
+## 一、高校课题组 AI 编程报销的三种路径
 
-针对 `cursor报销`、`claude发票`、`claude报销`、`claude code 如何支付api` 与 `codex中转api` 五类高频需求，以下从计财处过审率、支付兼容性、风控稳定性与审计证据链 6 个维度进行实测对比：
+采购前分别核对付款方式、票据、验收材料和预算，能否报销以学校财务审核为准。
 
 | 对比维度 | 方案 A：海外外币卡直刷 + Stripe 英文账单 | 方案 B：PayForGPT 独立订阅席位（1–4 席 / ≥5 席） | 方案 C：Claude Code / Codex 接入 TokenSell API 网关 |
 |---|---|---|---|
 | **典型覆盖工具** | Cursor Pro、Claude Pro/Max、ChatGPT Plus/Pro 官网直付 | ChatGPT Plus/Pro（含 Codex CLI 额度）、Claude Pro/Max、Gemini Pro/Ultra | **Claude Code CLI**、**Codex CLI**、Cursor 自定义 API 模式、Python 批量评测脚本 |
-| **高校计财处过审率** | ★☆☆☆☆（`<15%`，仅极少数有外币零星核销特批通道的院校可报，年底绝大多数直接驳回） | ★★★★★（境内合规主体开具国内数电发票，全国增值税发票查验平台 100% 验真） | ★★★★★（境内合规主体开具国内数电发票 + 审计级 Token 消耗明细 CSV） |
-| **开具发票票种** | 海外英文 `Invoice / Receipt`（无国内 18 位税号、无税务查验码） | **1–4 席**：国内数电普通发票（0 加点）<br>**≥5 席对公**：**3% 增值税专用发票** 或数电普票 | 国内数电普通发票 或 **3% 增值税专用发票**（按实开具 `*信息技术服务*技术服务费/算力服务`） |
-| **支付与签约路径** | 仅限学生/导师个人外币信用卡垫付 | 1–4 席支持**高校公务卡**留痕支付（付款前先找微信 `TokenBuddy` 锁通道）；≥5 席签盖章电子合同走**学校对公转账** | 支持学校对公银行转账签约或公务卡合规结算 |
+| **财务核对材料** | 先问财务是否接受境外账单、付汇凭证及相关说明 | 核对含票书面报价、国内发票和席位验收记录 | 核对合同、发票及实际 Token 消耗明细 |
+| **开具发票票种** | 海外英文 `Invoice / Receipt`（无国内 18 位税号、无税务查验码） | **1–4 席**：国内数电普通发票（票面税率 1%）<br>**≥5 席对公**：**3% 增值税专用发票** 或数电普票 | 国内数电普通发票 或 **3% 增值税专用发票**（按实开具 `*信息技术服务*技术服务费/算力服务`） |
+| **支付与签约路径** | 仅限学生/导师个人外币信用卡垫付 | 1–4 席支持**高校公务卡**留痕支付（付款前联系微信 siuserxiaowei（小伟）确认收款账户）；≥5 席签盖章电子合同走**学校对公转账** | 支持学校对公银行转账签约或公务卡合规结算 |
 | **多人协作与封号风控** | 高危：多人共享单号跳 IP 极易触发 KYC 封号清零 | 稳健：**一人一席独立环境**，物理隔离聊天记录、代码隐私与登录风控 | 极稳：免绑海外卡、无海外账号封禁风险；主账号给每位学生发**独立限额子 Key** |
 | **预算失控防护** | 固定月费（但若开启官网 Usage-based 超额计费易刷爆外币卡） | 固定月度/季度/年度席位费，预算 100% 封顶可预期 | 导师后台为每个子 Key 设**月度硬限额（Hard Limit）**，死循环自动熔断不超支 |
 | **最佳适用场景** | 自备个人外币卡且完全无需国内科研经费报销的个人用户 | 硕博日常重度交互式编程、大仓库对话重构、长论文与 PDF 阅读 | 终端 Agent 编码、多模型公平对比实验（Benchmark）、10 人以上课题组分权治理 |
@@ -35,26 +37,26 @@
 
 ## 二、`cursor开票最简单三个方法` 与 `cursor开票的正确流程` 拆解
 
-网上流传的所谓「`cursor开票最简单三个方法`」，放到**国内公立高校与科研院所财务审计**场景下，实际过审表现截然不同。请按下表对号入座，避免付完钱才发现报不了账：
+下面按订阅平台和购买主体列出三种方案。付款前先向学校确认能否报销，以及需要哪些原始凭证。
 
-### 2.1 三种开票方法在高校计财处的真实过审结论
+### 2.1 三种方案的凭证要求
 
 1. **方法一：在 Cursor 官网 Billing 后台填英文/中文抬头生成 Stripe Invoice（高校慎用，极易退单）**
    - 操作路径：登录 `cursor.com` → `Settings` → `Billing` → `Manage Subscription`（跳转 Stripe 账单页）→ 在 `Billing Information` 中填入学校名称与地址，下载 PDF 账单。
-   - **高校审计结论**：该文件本质是境外商户美元收据，无中国税务监制章与 18 位统一社会信用代码。除极个别设有港澳台/国际合作外币专项核销窗口的机构外，国内高校常规纵向/横向经费**无法凭此单据直接网报入账**。
+   - **报销前核对**。请先向财务确认境外账单所需的翻译、支付和验收材料。境外商户的账单不能当作国内增值税专票使用。
 2. **方法二：IDE / 终端直连国内合规科研 API 网关，统一开具国内数电发票（课题组主力推荐）**
    - 操作路径：保留本地免费编辑器或终端 CLI（如 **Claude Code**、**Codex CLI**，或在 Cursor `Models -> OpenAI API Key / Override OpenAI Base URL` 中挂载自定义密钥），将模型推理请求统一接入 [TokenSell 科研与企业 API 网关](https://tokensell.store)，由境内合规技术服务主体按课题组充值/签约金额开具国内数电普票或 **3% 增值税专用发票**。
    - **高校审计结论**：发票流、资金流与后台导出的 `Token消耗明细` CSV 完全闭合，既解决了 `claude code 如何支付api` 与 `codex中转api` 的绑卡难题，又能给每位研究生独立设限额。
 3. **方法三：采购可开国内合规数电票的独立 AI 编程订阅席位（重度交互开发推荐）**
    - 操作路径：对于每天高强度使用 Codex CLI（含于 ChatGPT Plus / Pro 100 / Pro 200 席位内）、Claude Pro / Max 或 Gemini Pro 写代码的核心博士生，按「一人一独立席位」采购：
-     - **1–4 席小额采购**：**付款前先添加开票专员（微信 `TokenBuddy`）核对通道**，通过 [PayForGPT 合规开票通道](https://payforgpt.com/invoices) 使用高校公务卡或合规留痕支付，开具学校全称 + 18 位税号的**国内数电普通发票（0 加点）**。
+     - **1–4 席小额采购**：**付款前联系微信 siuserxiaowei（小伟）核对收款账户**，通过 [PayForGPT 合规开票通道](https://payforgpt.com/invoices) 使用高校公务卡或合规留痕支付，开具学校全称 + 18 位税号的**国内数电普通发票（票面税率 1%）**。
      - **≥5 席课题组批量采购**：通过 [PayForGPT 企业与高校对公专区](https://payforgpt.com/qiye-caigou)（高校入口：[payforgpt.com/lab](https://payforgpt.com/lab)）签署加盖公章电子技术服务合同，走学校对公银行转账（三流合一），开具 **3% 增值税专用发票** 或数电普票 + 席位开通验收清单。
 
 ### 2.2 高校 AI 编程工具开票与报销的正确 4 步流程
 
 ```mermaid
 flowchart LR
-    S1["1. 付款前锁通道<br/>确认学校税目/课题号备注<br/>联系微信 TokenBuddy 或对公专区"] --> S2["2. 合规留痕结算<br/>1–4席刷公务卡(0加点)<br/>≥5席或API池走学校对公转账"]
+    S1["1. 付款前联系 siuserxiaowei（小伟）<br/>书面确认抬头、类目、开票时间与含票总价"] --> S2["2. 留存付款凭证<br/>1–4 席按学校要求刷公务卡<br/>批量采购按合同对公转账"]
     S2 --> S3["3. 查验国内数电票<br/>核对18位税号与信息技术服务税目<br/>切勿混交海外美元Receipt"]
     S3 --> S4["4. 打包附件投递OA<br/>数电票+回单+比价验收单<br/>+席位截图或Token消耗CSV"]
 ```
@@ -171,7 +173,7 @@ for model_id in ["gpt-6.2-astra", "claude-opus-5-5", "gemini-4-neon"]:
 
 无论选择「PayForGPT 独立订阅席位」还是「TokenSell 科研 API 网关」，报账前请按以下 5 项打包（可使用 [高校三方比价单与履约验收单免费生成器](https://payforgpt.com/tools/procurement-bid-acceptance-generator) 与 [发票报销合规自检器](https://payforgpt.com/tools/invoice-reimbursement-check) 辅助核验）：
 
-- [ ] **① 国内合规数电发票**：1–4 席公务卡采购对应学校抬头**国内数电普通发票（0 加点）**；≥5 席批量席位或课题组对公 API 采购对应 **3% 增值税专用发票** 或数电普票（税目为 `*信息技术服务*技术服务费` / `算力服务` / `软件服务`）。
+- [ ] **① 国内合规数电发票**：1–4 席公务卡采购对应学校抬头**国内数电普通发票（票面税率 1%）**；≥5 席批量席位或课题组对公 API 采购对应 **3% 增值税专用发票** 或数电普票（税目为 `*信息技术服务*技术服务费` / `算力服务` / `软件服务`）。
 - [ ] **② 资金支付留痕凭证**：公务卡刷卡消费记录与银行账单明细（实付人民币 = 发票金额），或学校对公银行转账电子回单。
 - [ ] **③ 电子合同或订单结算单**：≥5 席对公及大额 API 采购附双方法定名称一致的加盖公章电子技术服务合同；达到学校比价门槛的附三方比价单。
 - [ ] **④ 导师签字《履约验收单》**：经办学生与项目负责人分别签字确认，附独立席位开通状态截图或 API 后台导出的 `Token消耗明细` CSV。
@@ -182,19 +184,19 @@ for model_id in ["gpt-6.2-astra", "claude-opus-5-5", "gemini-4-neon"]:
 ## 六、常见问题解答（FAQ）
 
 ### Q1：`claude发票` 官网能开带中国高校 18 位税号的增值税发票吗？
-**不能。** Anthropic 官网仅面向支持地区出具境外英文账单，不支持录入中国境内高校 18 位统一社会信用代码开具国内数电发票。课题组若需合规报销 Claude，交互式日常编码可走 [PayForGPT](https://payforgpt.com/invoices)（1–4 席公务卡普票，付款前先加微信 `TokenBuddy`）或 [对公专区](https://payforgpt.com/qiye-caigou)（≥5 席对公 **3% 增值税专用发票**）；终端 `Claude Code` 与代码实验可走 [TokenSell API 网关](https://tokensell.store) 按量接入并统一开具国内合规数电发票。
+**不能。** Anthropic 官网仅面向支持地区出具境外英文账单，不支持录入中国境内高校 18 位统一社会信用代码开具国内数电发票。课题组若需合规报销 Claude，交互式日常编码可走 [PayForGPT](https://payforgpt.com/invoices)，1–4 席公务卡普票请在付款前联系微信 siuserxiaowei（小伟），批量采购可走[对公专区](https://payforgpt.com/qiye-caigou)（≥5 席对公 **3% 增值税专用发票**）；终端 `Claude Code` 与代码实验可走 [TokenSell API 网关](https://tokensell.store) 按量接入并统一开具国内合规数电发票。
 
 ### Q2：课题组买 ChatGPT Plus / Pro 席位能直接在终端用 Codex CLI 吗？
 **可以。** OpenAI 官方已将 Codex CLI 纳入 ChatGPT Plus、Pro 100（5x）、Pro 200（20x）与 Pro 500 订阅权益中，使用一人一独立席位登录后即可在终端直接调用；若需要摆脱单席位滚动窗口限额或在无交互服务器上批量并发跑实验脚本，再叠加一个 [TokenSell](https://tokensell.store) API 子 Key 即可做到日常交互与高吞吐实验兼顾。
 
 ### Q3：为什么站内自己悄悄用个人微信直付完，客服说不能补开学校发票？
-个人零售免票直付通道与高校对公/公务卡合规开票通道对应不同的底层结算与税务申报链路，事后无法跨主体补开发票。凡涉及学校/单位报销，**务必坚持「先核通道再付款」原则**：1–4 席付款前先联系开票专员（微信 `TokenBuddy`），≥5 席或实验室集中采购直接走 [payforgpt.com/qiye-caigou](https://payforgpt.com/qiye-caigou) 签电子合同对公打款。
+个人零售免票直付通道与高校对公/公务卡合规开票通道对应不同的底层结算与税务申报链路，事后无法跨主体补开发票。凡涉及学校/单位报销，**务必坚持「先核通道再付款」原则**：1–4 席付款前先联系微信 siuserxiaowei（小伟）确认收款账户。≥5 席或实验室集中采购直接走 [payforgpt.com/qiye-caigou](https://payforgpt.com/qiye-caigou) 签电子合同对公打款。
 
 ---
 
 ## 延伸阅读与配套手册
 
 - **科研经费买 Token 报销三步法、增值税科目与申请模板**：[`guides/university-llm-token-api-reimbursement-2026.md`](./university-llm-token-api-reimbursement-2026.md)
-- **2026 年底科研经费清零边界与国自然 764 号文红线指南**：[`guides/year-end-research-grant-nsfc-764-compliance-2026.md`](./year-end-research-grant-nsfc-764-compliance-2026.md)
+- **年终封账与国自然 764 号文**：[科研用途、票据及预付核对清单](./year-end-research-grant-nsfc-764-compliance-2026.md)
 - **跨学科实验室采购 GPT / Gemini / Claude 席位 vs API 选型总表**：[`guides/university-lab-gpt-gemini-claude-procurement-matrix-2026.md`](./university-lab-gpt-gemini-claude-procurement-matrix-2026.md)
 - **Codex CLI 0.172 沙箱与权限生产配置模板**：[`codex-cli-0.172/config.example.toml`](../codex-cli-0.172/config.example.toml)

@@ -23,7 +23,9 @@
 
 ### 1. 香港（Hong Kong）
 
-![香港开通 Google AI Pro 四条路径对比 + 跨境国内开票闭环](../assets/05-hk-gemini-4-paths-invoice.png)
+> 如需内地单位抬头，请先确认单位接受该采购方式。[PayForGPT 开票说明](https://payforgpt.com/invoices)（2026-12-19）
+>
+> 国内数电普票票面税率 1%，专票票面税率 3%，含票实付金额另行报价（付款前书面确认抬头、类目与开票时间）。开票微信 siuserxiaowei（小伟）。
 
 > 详细香港实测对比与最新通道状态可参考繁体专题：[payforgpt.com/zh-hant/region/hong-kong-chatgpt-plus-payment](https://payforgpt.com/zh-hant/region/hong-kong-chatgpt-plus-payment)
 
@@ -53,8 +55,6 @@
 ---
 
 ## 三、排查顺序（5 分钟止损清单）
-
-![遇到 ChatGPT 降智 / 验证循环？30 秒免费自检 + 5 步恢复路线图](../assets/06-ip-check-5step-recovery.png)
 
 1. **停手**：单张卡连续被拒 2 次以上立刻停止，不要换 5 张卡轮番轰炸同一账号。
 2. **测环境**：先用 [payforgpt.com/tools/env-check](https://payforgpt.com/tools/env-check) 检查当前出口 IP 风险与浏览器指纹；若已订阅但感觉回复变笨/截断，用 [payforgpt.com/tools/jiangzhi-check](https://payforgpt.com/tools/jiangzhi-check) 检测是否触发高 PoW 降智。

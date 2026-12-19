@@ -79,8 +79,8 @@ macOS 与 ChatGPT 版本 / 工作区类型 / 是否为受管设备：
 
 采购清单按岗位拆开。Mac 岗填写系统版本、使用地、席位资格和试点结果。Windows 岗填写实际需要的对话、写作或开发能力，升级套餐不会让 Windows 获得 Mac 专属的 Skydive。可参考 [飞书、WPS 与金蝶内控流程](https://payforgpt.com/blog/chatgpt-skydive-feishu-wps-kingdee-erp-draw-guide-china-enterprise-sop-2026) 和 [Mac + Windows 混编团队采购示例](https://payforgpt.com/blog/chatgpt-skydive-premiere-illustrator-shortcuts-vs-deepseek-windows-agent-2026)。
 
-**PayForGPT 开票说明（2026-12-17）**
+**PayForGPT 开票说明（2026-12-19）**
 
-国内数电普通发票支持 0 加点、当天开出（按官网现价开票，不额外加收开票费用）。3% 小微企业增值税专用发票需额外开票费用/税点。无论开具普票或专票，均须在付款前联系开票专线确认抬头、类目、合规付款账户（对公转账或高校公务卡）与最终含票总价，站内个人私账付款无法补开单位抬头。
+国内数电普票票面税率 1%，专票票面税率 3%，含票实付金额另行报价（付款前书面确认抬头、类目与开票时间）。请同时核对票种和收款账户。站内个人零售订单付款后无法补开单位抬头。
 
-[核对开票规则](https://payforgpt.com/invoices) · [企业采购](https://payforgpt.com/qiye-caigou) · [返回手册](../README.md)
+开票微信 siuserxiaowei（小伟） · [核对开票规则](https://payforgpt.com/invoices) · [企业采购](https://payforgpt.com/qiye-caigou) · [返回手册](../README.md)
